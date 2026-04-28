@@ -1,0 +1,89 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import SectionHeader from '@components/SectionHeader.astro';
+import EsWord from '@components/EsWord.tsx';
+import {
+  vocabFunction,
+  vocabVerbs,
+  vocabNouns,
+  vocabAdjectives,
+  vocabQuestions,
+} from '@data/vocabulary';
+import type { VocabEntry } from '@data/types';
+
+const sections = [
+  { title: '功能词(代词 / 连词 / 介词 / 副词)', data: vocabFunction },
+  { title: '必背动词(原形)', data: vocabVerbs },
+  { title: '日常名词', data: vocabNouns },
+  { title: '形容词与数词', data: vocabAdjectives },
+  { title: '疑问词', data: vocabQuestions },
+];
+
+function getSpeakText(entry: VocabEntry): string {
+  return entry.es.replace(/[¿¡?]/g, '').trim();
+}
+---
+
+<Layout title="高频词 · ¡Vamos!">
+  <SectionHeader
+    title="Top 100"
+    emphasis="高频词"
+    subtitle="02 · VOCABULARIO"
+    stamp="基于 27.4M 词影视语料"
+  />
+
+  <p class="text-ink-soft mb-8">
+    掌握这 100 个词,日常对话理解度可达 ~50%。所有词点击都能播放,推荐每天 10 个,跟读三遍。
+  </p>
+
+  {
+    sections.map((section) => (
+      <>
+        <h2 class="font-display font-semibold text-2xl mt-12 mb-5">
+          <span class="text-ochre font-mono text-lg align-top mr-1">§</span>
+          {section.title}
+        </h2>
+        <div class="overflow-x-auto my-5">
+          <table class="w-full">
+            <thead>
+              <tr>
+                <th class="bg-paper-deep border-b-2 border-ink p-3 text-left font-mono text-[11px] uppercase tracking-wider text-ink-soft font-medium w-12">#</th>
+                <th class="bg-paper-deep border-b-2 border-ink p-3 text-left font-mono text-[11px] uppercase tracking-wider text-ink-soft font-medium">西语</th>
+                <th class="bg-paper-deep border-b-2 border-ink p-3 text-left font-mono text-[11px] uppercase tracking-wider text-ink-soft font-medium">中文</th>
+                <th class="bg-paper-deep border-b-2 border-ink p-3 text-left font-mono text-[11px] uppercase tracking-wider text-ink-soft font-medium">备注</th>
+              </tr>
+            </thead>
+            <tbody>
+              {section.data.map((entry, i) => (
+                <tr class="hover:bg-ochre/[0.08]">
+                  <td class="border-b border-paper-deep p-3 font-mono text-xs text-ochre">
+                    {String(i + 1).padStart(2, '0')}
+                  </td>
+                  <td class="border-b border-paper-deep p-3">
+                    <EsWord client:load text={getSpeakText(entry)}>
+                      {entry.es}
+                    </EsWord>
+                    {entry.gender && (
+                      <span class="ml-2 font-mono text-[10px] text-ink-soft uppercase">
+                        ({entry.gender})
+                      </span>
+                    )}
+                  </td>
+                  <td class="border-b border-paper-deep p-3">{entry.zh}</td>
+                  <td class="border-b border-paper-deep p-3 text-sm text-ink-soft">
+                    {entry.note ?? ''}
+                    {entry.regional && (
+                      <span class="font-mono text-xs">
+                        ES: {entry.regional.es} · MX: {entry.regional.mx}
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    ))
+  }
+</Layout>

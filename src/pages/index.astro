@@ -1,0 +1,98 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import EsWord from '@components/EsWord.tsx';
+import Callout from '@components/Callout.astro';
+
+const quickLinks = [
+  {
+    num: '01 · 第一步',
+    title: '发音规则',
+    desc: '字母表 · 元音辅音 · 重音三铁律 · 西班牙 vs 拉美差异',
+    href: '/pronunciation',
+  },
+  {
+    num: '02 · 词汇',
+    title: 'Top 100 高频词',
+    desc: '基于影视字幕语料 · 涵盖代词 / 动词 / 名词 / 疑问词',
+    href: '/vocabulary',
+  },
+  {
+    num: '03 · 语法',
+    title: '动词变位与 ser / estar',
+    desc: '规则三类 · super 7 不规则 · gustar 反向结构',
+    href: '/grammar',
+  },
+  {
+    num: '04 · 实战',
+    title: '10 大旅行场景对话',
+    desc: '机场 · 酒店 · 餐厅 · 问路 · 购物 · 紧急情况',
+    href: '/dialogues',
+  },
+  {
+    num: '05 · 复习',
+    title: 'SRS 闪卡练习',
+    desc: '间隔复习算法 · 多套牌组 · 键盘快捷键',
+    href: '/flashcards',
+  },
+];
+---
+
+<Layout>
+  <section
+    class="relative pb-12 mb-12 border-b border-ink"
+  >
+    <span
+      class="absolute top-2 right-0 border-2 border-terracotta-deep text-terracotta-deep px-4 py-1.5 font-mono text-[11px] font-medium tracking-widest uppercase rotate-[4deg] bg-paper/60 hidden sm:inline-block"
+    >
+      A1 · iniciación
+    </span>
+    <h1
+      class="font-display font-extrabold text-6xl sm:text-7xl lg:text-9xl leading-[0.95] tracking-tighter mb-6"
+    >
+      ¡<span class="text-terracotta italic">Hola</span>,<br />vamos a empezar!
+    </h1>
+    <p class="font-display text-xl sm:text-2xl max-w-2xl text-ink-soft leading-snug">
+      点击任意西班牙语单词或句子,即可听到发音。<br />
+      切换 España / Latam 查看口音差异。
+    </p>
+  </section>
+
+  <h2 class="font-display font-semibold text-3xl mb-5">
+    <span class="text-ochre font-mono text-lg align-top mr-1">§</span>从这里开始
+  </h2>
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 my-8">
+    {
+      quickLinks.map((link) => (
+        <a
+          href={link.href}
+          class="postcard block no-underline text-left"
+        >
+          <div class="font-mono text-[11px] text-ochre tracking-wider">{link.num}</div>
+          <div class="font-display text-xl font-semibold mt-1.5 mb-1 text-ink">{link.title}</div>
+          <div class="text-sm text-ink-soft leading-snug">{link.desc}</div>
+        </a>
+      ))
+    }
+  </div>
+
+  <Callout>
+    <strong>使用建议</strong>:跟读优先于阅读。每个词、每个句子都点一下听发音并跟着说出声,比默读 5 遍更有效。
+  </Callout>
+
+  <div class="postcard mt-8">
+    <div class="font-display text-xl font-semibold">先听三句最常用的</div>
+    <div class="font-mono text-[11px] uppercase tracking-wider text-ink-soft mb-4 pb-3 border-b border-dashed border-ink-soft">
+      点击播放 · 跟读练习
+    </div>
+    <p class="text-lg my-3">
+      <EsWord client:load text="Hola, ¿cómo estás?">¿Hola, cómo estás?</EsWord> — 你好,你好吗?
+    </p>
+    <p class="text-lg my-3">
+      <EsWord client:load>Mucho gusto.</EsWord> — 很高兴认识你。
+    </p>
+    <p class="text-lg my-3">
+      <EsWord client:load text="Dónde está el baño">¿Dónde está el baño?</EsWord> — 洗手间在哪里?(救命三连之一)
+    </p>
+  </div>
+</Layout>

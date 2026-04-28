@@ -1,0 +1,24 @@
+---
+interface Props {
+  type?: 'hint' | 'warning';
+}
+
+const { type = 'hint' } = Astro.props;
+
+const classes = {
+  hint: 'bg-azulejo/[0.08] border-azulejo',
+  warning: 'bg-terracotta/[0.08] border-terracotta',
+};
+
+const icons = {
+  hint: '💡',
+  warning: '⚠',
+};
+---
+
+<div class={`border-l-[3px] py-3.5 px-4 my-5 text-sm rounded-r ${classes[type]}`}>
+  <span class={type === 'warning' ? 'text-terracotta-deep font-bold mr-1.5' : 'mr-1.5'}>
+    {icons[type]}
+  </span>
+  <slot />
+</div>

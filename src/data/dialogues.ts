@@ -1,0 +1,170 @@
+import type { DialogueScene } from './types';
+
+/**
+ * 场景对话数据
+ *
+ * 维护说明:
+ * - 每个 scene 有稳定 id,不要修改已有 id
+ * - 添加新场景:在末尾追加
+ * - 给一行加注释或提示:在 zh 字段里
+ */
+
+export const dialogues: DialogueScene[] = [
+  {
+    id: 'greetings',
+    title: '01 · 打招呼与告别',
+    meta: 'Saludos · 任何场合都用得到',
+    tags: ['daily', 'social'],
+    level: 'A1',
+    lines: [
+      { speaker: 'A', es: 'Hola, María. ¿Qué tal?', zh: '你好,玛利亚。怎么样?' },
+      { speaker: 'B', es: 'Hola, muy bien. ¿Y tú?', zh: '你好,非常好。你呢?' },
+      { speaker: 'A', es: 'Bien también. ¿Quieres un café?', zh: '我也好。要喝杯咖啡吗?' },
+      { speaker: 'B', es: 'Sí, gracias. Un café con leche.', zh: '好的,谢谢。一杯加奶咖啡。' },
+    ],
+  },
+  {
+    id: 'introductions',
+    title: '02 · 自我介绍',
+    meta: 'Presentaciones · 第一次见面',
+    tags: ['daily', 'social'],
+    level: 'A1',
+    lines: [
+      { speaker: 'A', es: 'Hola, ¿cómo te llamas?', zh: '你好,你叫什么名字?' },
+      { speaker: 'B', es: 'Me llamo Qi. ¿Y tú?', zh: '我叫 Qi。你呢?' },
+      { speaker: 'A', es: 'Yo soy Carlos. Mucho gusto.', zh: '我是 Carlos。很高兴认识你。' },
+      { speaker: 'B', es: 'Igualmente. ¿De dónde eres?', zh: '我也是。你从哪里来?' },
+      { speaker: 'A', es: 'Soy de Madrid. ¿Y tú?', zh: '我来自马德里。你呢?' },
+      { speaker: 'B', es: 'Soy de China, pero vivo en Estados Unidos.', zh: '我来自中国,但住在美国。' },
+    ],
+  },
+  {
+    id: 'airport',
+    title: '03 · 在机场办理登机',
+    meta: 'En el aeropuerto',
+    tags: ['travel'],
+    level: 'A1',
+    lines: [
+      { speaker: 'A', es: 'Buenos días. ¿Adónde viaja?', zh: '早上好。您要去哪里?' },
+      { speaker: 'B', es: 'Viajo a Madrid.', zh: '我去马德里。' },
+      { speaker: 'A', es: 'Su pasaporte y billete, por favor.', zh: '请出示护照和机票。' },
+      { speaker: 'B', es: 'Aquí los tiene.', zh: '给您。' },
+      { speaker: 'A', es: '¿Tiene maletas para facturar?', zh: '您有要托运的行李吗?' },
+      { speaker: 'B', es: 'Sí, una maleta.', zh: '是的,一个行李箱。' },
+      { speaker: 'A', es: 'Aquí tiene su tarjeta de embarque. La puerta es la 12.', zh: '这是登机牌,登机口 12 号。' },
+      { speaker: 'B', es: 'Muchas gracias.', zh: '非常感谢。' },
+    ],
+  },
+  {
+    id: 'taxi',
+    title: '04 · 在出租车上',
+    meta: 'En el taxi',
+    tags: ['travel'],
+    level: 'A1',
+    lines: [
+      { speaker: 'A', es: 'Buenos días. ¿Está libre?', zh: '早上好,有空载客吗?' },
+      { speaker: 'B', es: 'Sí, ¿adónde va?', zh: '有,您去哪里?' },
+      { speaker: 'A', es: 'Al hotel Plaza, por favor. ¿Cuánto cuesta?', zh: '到 Plaza 酒店。多少钱?' },
+      { speaker: 'B', es: 'Unos 15 euros, depende del tráfico.', zh: '大约 15 欧,看堵车。' },
+      { speaker: 'A', es: 'Vale. ¿Cuánto tarda?', zh: '好的。要多久?' },
+      { speaker: 'B', es: 'Unos 20 minutos.', zh: '大约 20 分钟。' },
+    ],
+  },
+  {
+    id: 'hotel',
+    title: '05 · 酒店入住',
+    meta: 'En el hotel',
+    tags: ['travel'],
+    level: 'A1',
+    lines: [
+      { speaker: 'A', es: 'Buenas tardes. ¿En qué puedo ayudarle?', zh: '下午好。我能为您做什么?' },
+      { speaker: 'B', es: 'Tengo una reserva a nombre de Qi.', zh: '我有一个以 Qi 名义的预订。' },
+      { speaker: 'A', es: 'Una habitación doble por tres noches, ¿correcto?', zh: '双人房三晚,对吗?' },
+      { speaker: 'B', es: 'Correcto. ¿Está incluido el desayuno?', zh: '没错。含早餐吗?' },
+      { speaker: 'A', es: 'Sí, de 7 a 10 en el restaurante.', zh: '是的,7 点到 10 点在餐厅。' },
+      { speaker: 'B', es: 'Perfecto. Gracias.', zh: '完美。谢谢。' },
+    ],
+  },
+  {
+    id: 'restaurant',
+    title: '06 · 餐厅点餐',
+    meta: 'En el restaurante',
+    tags: ['travel', 'food'],
+    level: 'A1',
+    lines: [
+      { speaker: 'A', es: 'Buenas noches. ¿Cuántas personas?', zh: '晚上好,几位?' },
+      { speaker: 'B', es: 'Dos, por favor.', zh: '两位,谢谢。' },
+      { speaker: 'A', es: 'Por aquí. Aquí tienen la carta.', zh: '这边请,这是菜单。' },
+      { speaker: 'B', es: '¿Qué nos recomienda?', zh: '您推荐什么?' },
+      { speaker: 'A', es: 'La paella es muy buena.', zh: '海鲜饭非常棒。' },
+      { speaker: 'B', es: 'Vale. Una paella y una ensalada.', zh: '好的,一份海鲜饭和一份沙拉。' },
+      { speaker: 'A', es: '¿Y para beber?', zh: '喝什么?' },
+      { speaker: 'B', es: 'Una copa de vino tinto, por favor.', zh: '一杯红葡萄酒,谢谢。' },
+    ],
+  },
+  {
+    id: 'directions',
+    title: '07 · 问路',
+    meta: 'Pedir direcciones',
+    tags: ['travel'],
+    level: 'A1',
+    lines: [
+      { speaker: 'A', es: 'Perdón, ¿dónde está la estación de metro?', zh: '不好意思,地铁站在哪里?' },
+      { speaker: 'B', es: 'Está muy cerca. Siga todo recto.', zh: '非常近,一直走。' },
+      { speaker: 'B', es: 'En el semáforo gire a la derecha.', zh: '红绿灯右转。' },
+      { speaker: 'B', es: 'Está al lado del banco.', zh: '在银行旁边。' },
+      { speaker: 'A', es: '¿A unos cinco minutos?', zh: '大约五分钟?' },
+      { speaker: 'B', es: 'Sí, más o menos.', zh: '是的,差不多。' },
+      { speaker: 'A', es: 'Muchas gracias.', zh: '非常感谢。' },
+      { speaker: 'B', es: 'De nada.', zh: '不客气。' },
+    ],
+  },
+  {
+    id: 'shopping',
+    title: '08 · 购物',
+    meta: 'De compras',
+    tags: ['travel'],
+    level: 'A1',
+    lines: [
+      { speaker: 'A', es: '¿Cuánto cuesta esta camiseta?', zh: '这件 T 恤多少钱?' },
+      { speaker: 'B', es: '25 euros.', zh: '25 欧。' },
+      { speaker: 'A', es: '¿Tiene una talla más grande?', zh: '有大一号的吗?' },
+      { speaker: 'B', es: 'Sí, ¿quiere probársela?', zh: '有,您想试穿吗?' },
+      { speaker: 'A', es: 'Sí, gracias. ¿Dónde está el probador?', zh: '好的,谢谢。试衣间在哪?' },
+      { speaker: 'B', es: 'Allí, a la izquierda.', zh: '那边,左手边。' },
+    ],
+  },
+  {
+    id: 'emergency',
+    title: '09 · 紧急情况',
+    meta: 'Emergencias · 但愿用不上',
+    tags: ['travel', 'emergency'],
+    level: 'A1',
+    lines: [
+      { speaker: 'A', es: '¡Ayuda! Necesito un médico.', zh: '救命!我需要医生。' },
+      { speaker: 'A', es: 'He perdido mi pasaporte.', zh: '我把护照弄丢了。' },
+      { speaker: 'A', es: 'Me han robado.', zh: '我被偷了。' },
+      { speaker: 'A', es: '¿Dónde está la farmacia más cercana?', zh: '最近的药店在哪里?' },
+      { speaker: 'A', es: 'Llame a la policía, por favor.', zh: '请叫警察。' },
+    ],
+  },
+  {
+    id: 'survival',
+    title: '10 · 求生十句',
+    meta: '不会西语时也能撑',
+    tags: ['daily', 'travel'],
+    level: 'A1',
+    lines: [
+      { speaker: '', es: 'No hablo español.', zh: '我不会说西语。' },
+      { speaker: '', es: '¿Habla inglés?', zh: '您会说英语吗?' },
+      { speaker: '', es: 'No entiendo.', zh: '我不明白。' },
+      { speaker: '', es: '¿Puede repetir, por favor?', zh: '您能重复一下吗?' },
+      { speaker: '', es: 'Más despacio, por favor.', zh: '请慢一点。' },
+      { speaker: '', es: '¿Cómo se dice esto en español?', zh: '这个用西语怎么说?' },
+      { speaker: '', es: '¿Qué significa esto?', zh: '这是什么意思?' },
+      { speaker: '', es: 'No sé.', zh: '我不知道。' },
+      { speaker: '', es: '¿Me puede ayudar?', zh: '您能帮我吗?' },
+      { speaker: '', es: 'Un momento, por favor.', zh: '请稍等一下。' },
+    ],
+  },
+];

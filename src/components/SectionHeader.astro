@@ -1,0 +1,29 @@
+---
+interface Props {
+  title: string;
+  emphasis?: string;
+  subtitle: string;
+  stamp?: string;
+}
+
+const { title, emphasis, subtitle, stamp } = Astro.props;
+---
+
+<h1
+  class="font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl tracking-tighter leading-none mb-2 text-ink"
+>
+  {title}
+  {emphasis && <em class="italic text-terracotta">{emphasis}</em>}
+</h1>
+<div
+  class="font-mono text-xs text-ink-soft uppercase tracking-widest mb-10 pb-4 border-b border-ink flex justify-between items-baseline"
+>
+  <span>{subtitle}</span>
+  {
+    stamp && (
+      <span class="font-display italic text-terracotta-deep text-sm normal-case tracking-normal">
+        {stamp}
+      </span>
+    )
+  }
+</div>

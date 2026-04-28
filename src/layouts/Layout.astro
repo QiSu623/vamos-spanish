@@ -1,0 +1,103 @@
+---
+import '@/styles/global.css';
+import HeaderControls from '@components/HeaderControls.tsx';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = '¡Vamos! · 西语学习', description = '一个开源的西语学习 Web App,带 TTS 发音和闪卡练习' } = Astro.props;
+
+const navItems = [
+  { num: '00', label: '首页', href: '/' },
+  { num: '01', label: '发音规则', href: '/pronunciation' },
+  { num: '02', label: '高频词', href: '/vocabulary' },
+  { num: '03', label: '语法核心', href: '/grammar' },
+  { num: '04', label: '场景对话', href: '/dialogues' },
+  { num: '05', label: '闪卡练习', href: '/flashcards' },
+];
+
+const currentPath = Astro.url.pathname;
+const normalizedPath = currentPath.endsWith('/') && currentPath.length > 1
+  ? currentPath.slice(0, -1)
+  : currentPath;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header
+      class="sticky top-0 z-[100] bg-paper border-b border-ink px-4 sm:px-8 py-3.5 flex items-center justify-between gap-6 flex-wrap"
+    >
+      <a href="/" class="no-underline">
+        <div class="flex items-baseline gap-2 cursor-pointer">
+          <span class="font-display italic font-extrabold text-2xl sm:text-3xl tracking-tight text-terracotta-deep">
+            ¡Vamos<span class="text-ochre">!</span>
+          </span>
+          <span class="font-mono text-[11px] text-ink-soft uppercase tracking-widest hidden sm:inline">
+            aprende español
+          </span>
+        </div>
+      </a>
+      <HeaderControls client:load />
+    </header>
+
+    <nav
+      class="sticky top-[60px] sm:top-[64px] z-[99] bg-paper border-b border-ink px-4 sm:px-8 flex gap-0 overflow-x-auto"
+    >
+      {
+        navItems.map((item) => {
+          const itemPath = item.href.endsWith('/') && item.href.length > 1
+            ? item.href.slice(0, -1)
+            : item.href;
+          const isActive =
+            (itemPath === '/' && normalizedPath === '/') ||
+            (itemPath !== '/' && normalizedPath.startsWith(itemPath));
+          return (
+            <a
+              href={item.href}
+              class={`
+                px-4 sm:px-5 py-3.5 font-display text-base sm:text-lg font-semibold whitespace-nowrap
+                border-b-[3px] transition-colors no-underline
+                ${
+                  isActive
+                    ? 'text-terracotta-deep border-terracotta'
+                    : 'text-ink-soft border-transparent hover:text-terracotta-deep'
+                }
+              `}
+            >
+              <span class="font-mono text-[11px] font-normal text-ochre mr-1.5 align-text-top">
+                {item.num}
+              </span>
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-8 py-12 sm:py-16 pb-24 relative z-[1]">
+      <slot />
+    </main>
+
+    <footer class="text-center py-12 px-4 border-t border-ink text-ink-soft font-display italic text-sm bg-paper-deep mt-16">
+      <div class="text-2xl text-terracotta my-2">⁂</div>
+      <div>
+        ¡Vamos! · 一个开源的西语学习 Web App
+      </div>
+      <div class="text-xs opacity-70 mt-1">
+        点击西语单词即可朗读 · 顶部切换 España / Latam 口音 ·
+        <a href="https://github.com/YOUR-USERNAME/vamos-spanish" class="underline hover:text-terracotta">GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>

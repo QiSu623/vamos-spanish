@@ -1,0 +1,32 @@
+{
+  "name": "vamos-spanish",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "¡Vamos! - 一个开源的西语学习 Web App,带 TTS 发音和闪卡练习",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "lint": "echo 'Add ESLint when you need it'",
+    "format": "prettier --write \"src/**/*.{ts,tsx,astro,md,json}\""
+  },
+  "dependencies": {
+    "@astrojs/react": "^3.6.2",
+    "@astrojs/tailwind": "^5.1.2",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.1",
+    "astro": "^4.16.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.14"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3",
+    "prettier-plugin-astro": "^0.14.1"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}

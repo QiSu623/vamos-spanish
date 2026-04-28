@@ -1,0 +1,217 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import SectionHeader from '@components/SectionHeader.astro';
+import EsWord from '@components/EsWord.tsx';
+import Callout from '@components/Callout.astro';
+
+const vowels = [
+  { letter: 'a', ipa: '/a/', analogy: '类似中文"啊"(短促)', example: 'amigo', meaning: '朋友' },
+  { letter: 'e', ipa: '/e/', analogy: '类似 bed 的 e', example: 'mesa', meaning: '桌子' },
+  { letter: 'i', ipa: '/i/', analogy: '类似 see 但短', example: 'sí', meaning: '是' },
+  { letter: 'o', ipa: '/o/', analogy: '类似中文"哦"', example: 'no', meaning: '不' },
+  { letter: 'u', ipa: '/u/', analogy: '类似 food 但短', example: 'tú', meaning: '你' },
+];
+
+const variantDiffs = [
+  { topic: 'c+e/i, z', es: '/θ/ (distinción)', mx: '/s/ (seseo)' },
+  { topic: 'll, y', es: '多 /ʝ/,部分老年人 /ʎ/', mx: '多 /ʝ/;阿根廷 /ʃ/' },
+  { topic: '第二人称复数', es: 'vosotros 还在用', mx: '统一改用 ustedes' },
+  { topic: '节奏', es: '快、清辅音清晰', mx: '多数地区更慢,词尾 s 弱化' },
+];
+---
+
+<Layout title="发音规则 · ¡Vamos!">
+  <SectionHeader
+    title="发音"
+    emphasis="规则"
+    subtitle="01 · PRONUNCIACIÓN"
+    stamp="点击西语词即可听发音"
+  />
+
+  <Callout>
+    西语发音<strong>高度规则</strong>:看到拼写就基本能读出来。元音永远只有一个发音 —— 这是它比英语简单的最大优势。
+  </Callout>
+
+  <h2 class="font-display font-semibold text-2xl mt-12 mb-5">
+    <span class="text-ochre font-mono text-lg align-top mr-1">§</span>五个元音(只有 5 个固定发音)
+  </h2>
+
+  <div class="overflow-x-auto my-5">
+    <table class="w-full text-base">
+      <thead>
+        <tr>
+          <th class="bg-paper-deep border-b-2 border-ink p-3 text-left font-mono text-[11px] uppercase tracking-wider text-ink-soft font-medium">字母</th>
+          <th class="bg-paper-deep border-b-2 border-ink p-3 text-left font-mono text-[11px] uppercase tracking-wider text-ink-soft font-medium">IPA</th>
+          <th class="bg-paper-deep border-b-2 border-ink p-3 text-left font-mono text-[11px] uppercase tracking-wider text-ink-soft font-medium">类比</th>
+          <th class="bg-paper-deep border-b-2 border-ink p-3 text-left font-mono text-[11px] uppercase tracking-wider text-ink-soft font-medium">例词</th>
+          <th class="bg-paper-deep border-b-2 border-ink p-3 text-left font-mono text-[11px] uppercase tracking-wider text-ink-soft font-medium">含义</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          vowels.map((v) => (
+            <tr class="hover:bg-ochre/[0.08]">
+              <td class="border-b border-paper-deep p-3 font-bold">{v.letter}</td>
+              <td class="border-b border-paper-deep p-3 font-mono text-azulejo text-sm">{v.ipa}</td>
+              <td class="border-b border-paper-deep p-3">{v.analogy}</td>
+              <td class="border-b border-paper-deep p-3"><EsWord client:load>{v.example}</EsWord></td>
+              <td class="border-b border-paper-deep p-3">{v.meaning}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="font-display font-semibold text-2xl mt-12 mb-5">
+    <span class="text-ochre font-mono text-lg align-top mr-1">§</span>易错辅音
+  </h2>
+
+  <div class="postcard my-5">
+    <div class="font-display font-semibold text-xl">B 和 V 完全同音</div>
+    <div class="font-mono text-[11px] uppercase tracking-wider text-ink-soft mb-4">/b/ 或 /β/ · 取决于位置</div>
+    <p>词首或鼻音后是 /b/,元音之间是 /β/(双唇微合)。</p>
+    <p class="mt-3">
+      <EsWord client:load>Barcelona</EsWord> ·
+      <EsWord client:load>vaca</EsWord>(母牛) ·
+      <EsWord client:load>hablar</EsWord>(说) ·
+      <EsWord client:load>vivir</EsWord>(住)
+    </p>
+    <Callout type="warning">
+      英语母语者最常犯错:把 V 读成英文的 v。在西语里,v 永远等于 b。
+    </Callout>
+  </div>
+
+  <div class="postcard my-5">
+    <div class="font-display font-semibold text-xl">C / Z —— 西班牙 vs 拉美最大分歧</div>
+    <div class="font-mono text-[11px] uppercase tracking-wider text-ink-soft mb-4">distinción / seseo</div>
+    <p>c+e/i 和 z 在西班牙读 /θ/(像 thin 的 th),在拉美读 /s/。试着切换顶部的口音切换器再听一次:</p>
+    <p class="mt-3 text-lg">
+      <EsWord client:load>cinco</EsWord>(五) ·
+      <EsWord client:load>zapato</EsWord>(鞋) ·
+      <EsWord client:load>gracias</EsWord>(谢谢) ·
+      <EsWord client:load>Barcelona</EsWord>
+    </p>
+  </div>
+
+  <div class="postcard my-5">
+    <div class="font-display font-semibold text-xl">G —— 看后面接什么</div>
+    <div class="font-mono text-[11px] uppercase tracking-wider text-ink-soft mb-4">/g/ 或 /x/</div>
+    <p>g + a/o/u → /g/(硬音),g + e/i → /x/(类似中文"喝")</p>
+    <p class="mt-3">
+      <EsWord client:load>gato</EsWord>(猫) ·
+      <EsWord client:load>gente</EsWord>(人) ·
+      <EsWord client:load>grande</EsWord>(大) ·
+      <EsWord client:load>elegir</EsWord>(选择)
+    </p>
+  </div>
+
+  <div class="postcard my-5">
+    <div class="font-display font-semibold text-xl">J —— 永远是 /x/</div>
+    <div class="font-mono text-[11px] uppercase tracking-wider text-ink-soft mb-4">喉部摩擦音</div>
+    <p>类似中文"喝",从喉咙后部出气。</p>
+    <p class="mt-3">
+      <EsWord client:load>jefe</EsWord>(老板) ·
+      <EsWord client:load>Juan</EsWord> ·
+      <EsWord client:load>trabajo</EsWord>(工作) ·
+      <EsWord client:load>México</EsWord>(墨西哥地名保留古音)
+    </p>
+  </div>
+
+  <div class="postcard my-5">
+    <div class="font-display font-semibold text-xl">H —— 永远不发音</div>
+    <div class="font-mono text-[11px] uppercase tracking-wider text-ink-soft mb-4">silencio</div>
+    <p>这条规则没有例外。看到 h 就跳过它。</p>
+    <p class="mt-3">
+      <EsWord client:load>hola</EsWord> = "ola" ·
+      <EsWord client:load>hablar</EsWord> = "ablar" ·
+      <EsWord client:load>hotel</EsWord> = "otel" ·
+      <EsWord client:load>hijo</EsWord>(儿子)
+    </p>
+  </div>
+
+  <div class="postcard my-5">
+    <div class="font-display font-semibold text-xl">Ñ —— /ɲ/ 鼻音</div>
+    <div class="font-mono text-[11px] uppercase tracking-wider text-ink-soft mb-4">独有字母</div>
+    <p>类似英文 canyon 的 "ny" 部分。</p>
+    <p class="mt-3">
+      <EsWord client:load>año</EsWord>(年) ·
+      <EsWord client:load>niño</EsWord>(男孩) ·
+      <EsWord client:load>España</EsWord> ·
+      <EsWord client:load>señor</EsWord>(先生)
+    </p>
+  </div>
+
+  <div class="postcard my-5">
+    <div class="font-display font-semibold text-xl">R 和 RR —— 两种 R</div>
+    <div class="font-mono text-[11px] uppercase tracking-wider text-ink-soft mb-4">轻弹音 vs 颤音</div>
+    <p>单 r 在词中是轻弹音,双 rr 或词首 r 要颤舌。这两个意义不同的词只差一个 r:</p>
+    <p class="mt-3 text-xl">
+      <EsWord client:load>pero</EsWord>(但是) vs
+      <EsWord client:load>perro</EsWord>(狗)
+    </p>
+    <p class="mt-2">
+      <EsWord client:load>rosa</EsWord>(玫瑰,词首要颤) ·
+      <EsWord client:load>Roma</EsWord> ·
+      <EsWord client:load>caro</EsWord>(贵) vs
+      <EsWord client:load>carro</EsWord>(车)
+    </p>
+    <Callout>
+      练不出颤音?先用单 r 替代,母语者大概率能听懂。但要知道差别。
+    </Callout>
+  </div>
+
+  <h2 class="font-display font-semibold text-2xl mt-12 mb-5">
+    <span class="text-ochre font-mono text-lg align-top mr-1">§</span>重音三铁律
+  </h2>
+  <div class="postcard">
+    <p>1. 以<strong>元音、n、s</strong> 结尾 → 重音在<strong>倒数第二个</strong>音节</p>
+    <p class="ml-5 mt-1">
+      <EsWord client:load>zapato</EsWord> ·
+      <EsWord client:load>hablan</EsWord> ·
+      <EsWord client:load>casas</EsWord>
+    </p>
+    <p class="mt-4">2. 以 <strong>n、s 以外的辅音</strong>结尾 → 重音在<strong>最后一个</strong>音节</p>
+    <p class="ml-5 mt-1">
+      <EsWord client:load>ciudad</EsWord> ·
+      <EsWord client:load>profesor</EsWord> ·
+      <EsWord client:load>español</EsWord>
+    </p>
+    <p class="mt-4">3. 不符合以上的会用<strong>重音符号 ´</strong> 标出</p>
+    <p class="ml-5 mt-1">
+      <EsWord client:load>café</EsWord> ·
+      <EsWord client:load>lápiz</EsWord> ·
+      <EsWord client:load>teléfono</EsWord> ·
+      <EsWord client:load>María</EsWord>
+    </p>
+  </div>
+
+  <h2 class="font-display font-semibold text-2xl mt-12 mb-5">
+    <span class="text-ochre font-mono text-lg align-top mr-1">§</span>本土西语 vs 拉美西语 · 速查
+  </h2>
+  <div class="overflow-x-auto my-5">
+    <table class="w-full">
+      <thead>
+        <tr>
+          <th class="bg-paper-deep border-b-2 border-ink p-3 text-left font-mono text-[11px] uppercase tracking-wider text-ink-soft font-medium">现象</th>
+          <th class="bg-paper-deep border-b-2 border-ink p-3 text-left font-mono text-[11px] uppercase tracking-wider text-ink-soft font-medium">西班牙本土</th>
+          <th class="bg-paper-deep border-b-2 border-ink p-3 text-left font-mono text-[11px] uppercase tracking-wider text-ink-soft font-medium">拉美</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          variantDiffs.map((d) => (
+            <tr class="hover:bg-ochre/[0.08]">
+              <td class="border-b border-paper-deep p-3">{d.topic}</td>
+              <td class="border-b border-paper-deep p-3">{d.es}</td>
+              <td class="border-b border-paper-deep p-3">{d.mx}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <Callout>
+    学习者建议:任选一种坚持即可。听力上要两种都能识别。本 App 默认西班牙本土口音,顶部可切换。
+  </Callout>
+</Layout>

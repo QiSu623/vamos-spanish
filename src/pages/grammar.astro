@@ -1,0 +1,173 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import SectionHeader from '@components/SectionHeader.astro';
+import EsWord from '@components/EsWord.tsx';
+import Callout from '@components/Callout.astro';
+import { conjugations } from '@data/conjugations';
+
+const regular = conjugations.filter((c) =>
+  ['hablar', 'comer', 'vivir'].includes(c.infinitive)
+);
+const super7 = conjugations.filter((c) =>
+  ['ser', 'estar', 'tener', 'ir', 'hacer', 'poder', 'querer'].includes(c.infinitive)
+);
+
+const pronouns = [
+  { key: 'yo', label: 'yo' },
+  { key: 'tu', label: 'tú' },
+  { key: 'el', label: 'él / ella' },
+  { key: 'nosotros', label: 'nosotros' },
+  { key: 'vosotros', label: 'vosotros' },
+  { key: 'ellos', label: 'ellos' },
+] as const;
+---
+
+<Layout title="语法核心 · ¡Vamos!">
+  <SectionHeader
+    title="语法"
+    emphasis="核心"
+    subtitle="03 · GRAMÁTICA"
+    stamp="动词变位与必学结构"
+  />
+
+  <h2 class="font-display font-semibold text-2xl mt-12 mb-5">
+    <span class="text-ochre font-mono text-lg align-top mr-1">§</span>规则动词现在时变位
+  </h2>
+  <p class="text-ink-soft mb-5">
+    所有动词原形都以 -ar / -er / -ir 结尾。变位时去掉词尾,加上对应人称的新词尾。
+  </p>
+
+  {
+    regular.map((conj) => (
+      <div class="postcard my-5">
+        <div class="font-display font-semibold text-xl">
+          {conj.infinitive.endsWith('ar') ? '-AR 动词' : conj.infinitive.endsWith('er') ? '-ER 动词' : '-IR 动词'}:
+          <EsWord client:load>{conj.infinitive}</EsWord>({conj.zh})
+        </div>
+        <div class="font-mono text-[11px] uppercase tracking-wider text-ink-soft mb-4">
+          {conj.note}
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          {pronouns.map((p) => (
+            <div class="bg-paper-deep px-3.5 py-2.5 rounded border border-transparent hover:border-ink">
+              <div class="font-mono text-[11px] text-ink-soft uppercase tracking-wider">
+                {p.label}
+              </div>
+              <div class="font-display text-lg font-medium mt-0.5">
+                <EsWord
+                  client:load
+                  text={`${p.label.replace(' / ella', '')} ${conj.forms[p.key]}`}
+                >
+                  {conj.forms[p.key]}
+                </EsWord>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+
+  <h2 class="font-display font-semibold text-2xl mt-12 mb-5">
+    <span class="text-ochre font-mono text-lg align-top mr-1">§</span>SUPER 7 不规则动词
+  </h2>
+  <p class="text-ink-soft mb-5">这 7 个动词每天都要用,必须背熟。</p>
+
+  {
+    super7.map((conj) => (
+      <div class="postcard my-5">
+        <div class="font-display font-semibold text-xl">
+          <EsWord client:load>{conj.infinitive}</EsWord> — {conj.zh}
+        </div>
+        <div class="font-mono text-[11px] uppercase tracking-wider text-ink-soft mb-4">
+          {conj.note}
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          {pronouns.map((p) => (
+            <div class="bg-paper-deep px-3.5 py-2.5 rounded border border-transparent hover:border-ink">
+              <div class="font-mono text-[11px] text-ink-soft uppercase tracking-wider">
+                {p.label}
+              </div>
+              <div class="font-display text-lg font-medium mt-0.5">
+                <EsWord
+                  client:load
+                  text={`${p.label.replace(' / ella', '')} ${conj.forms[p.key]}`}
+                >
+                  {conj.forms[p.key]}
+                </EsWord>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+
+  <h2 class="font-display font-semibold text-2xl mt-12 mb-5">
+    <span class="text-ochre font-mono text-lg align-top mr-1">§</span>SER vs ESTAR 关键区分
+  </h2>
+  <div class="overflow-x-auto my-5">
+    <table class="w-full">
+      <thead>
+        <tr>
+          <th class="bg-paper-deep border-b-2 border-ink p-3 text-left font-mono text-[11px] uppercase tracking-wider text-ink-soft font-medium">
+            用 SER
+          </th>
+          <th class="bg-paper-deep border-b-2 border-ink p-3 text-left font-mono text-[11px] uppercase tracking-wider text-ink-soft font-medium">
+            用 ESTAR
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hover:bg-ochre/[0.08]">
+          <td class="border-b border-paper-deep p-3"><EsWord client:load>Soy médico.</EsWord><br /><span class="text-xs text-ink-soft">身份/职业</span></td>
+          <td class="border-b border-paper-deep p-3"><EsWord client:load>Estoy en casa.</EsWord><br /><span class="text-xs text-ink-soft">位置</span></td>
+        </tr>
+        <tr class="hover:bg-ochre/[0.08]">
+          <td class="border-b border-paper-deep p-3"><EsWord client:load>Es de Argentina.</EsWord><br /><span class="text-xs text-ink-soft">国籍/来源</span></td>
+          <td class="border-b border-paper-deep p-3"><EsWord client:load>Estoy cansado.</EsWord><br /><span class="text-xs text-ink-soft">临时状态</span></td>
+        </tr>
+        <tr class="hover:bg-ochre/[0.08]">
+          <td class="border-b border-paper-deep p-3"><EsWord client:load>Es alto.</EsWord><br /><span class="text-xs text-ink-soft">本质特征</span></td>
+          <td class="border-b border-paper-deep p-3"><EsWord client:load>Estoy contento.</EsWord><br /><span class="text-xs text-ink-soft">情绪</span></td>
+        </tr>
+        <tr class="hover:bg-ochre/[0.08]">
+          <td class="border-b border-paper-deep p-3"><EsWord client:load>Son las tres.</EsWord><br /><span class="text-xs text-ink-soft">时间</span></td>
+          <td class="border-b border-paper-deep p-3"><EsWord client:load>Está enfermo.</EsWord><br /><span class="text-xs text-ink-soft">健康</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="font-display font-semibold text-2xl mt-12 mb-5">
+    <span class="text-ochre font-mono text-lg align-top mr-1">§</span>GUSTAR 反向结构(中英学习者必坑)
+  </h2>
+  <div class="postcard">
+    <p>
+      <strong>注意</strong>:gustar 不是"喜欢",而是"使……愉悦"。所以结构是反过来的。
+    </p>
+    <p class="text-lg my-4">
+      <EsWord client:load>A mí me gusta el café.</EsWord>
+    </p>
+    <p class="text-ink-soft italic">字面:咖啡使我愉悦 → 翻成"我喜欢咖啡"</p>
+
+    <p class="mt-4">+ <strong>gusta</strong>(单数/原形) / <strong>gustan</strong>(复数)+ 主语</p>
+    <p class="mt-3">例:</p>
+    <p>· <EsWord client:load>Me gusta el cine.</EsWord>(我喜欢电影)</p>
+    <p>· <EsWord client:load>Me gustan los gatos.</EsWord>(我喜欢猫,复数所以用 gustan)</p>
+    <p>· <EsWord client:load>Me gusta bailar.</EsWord>(我喜欢跳舞)</p>
+    <Callout type="warning">不要说 *Yo gusto el café* — 这是错的。</Callout>
+  </div>
+
+  <h2 class="font-display font-semibold text-2xl mt-12 mb-5">
+    <span class="text-ochre font-mono text-lg align-top mr-1">§</span>否定与疑问
+  </h2>
+  <div class="postcard">
+    <p><strong>否定</strong>:在动词前加 <strong>no</strong>。</p>
+    <p class="my-2">· <EsWord client:load>No hablo español.</EsWord>(我不说西语)</p>
+    <p class="my-2">· <EsWord client:load>No me gusta.</EsWord>(我不喜欢)</p>
+    <p class="mt-4"><strong>疑问</strong>:西语问句<strong>前后都加问号</strong>(¿…?)。</p>
+    <p class="my-2">· <EsWord client:load text="Hablas español">¿Hablas español?</EsWord></p>
+    <p class="my-2">· <EsWord client:load text="Qué comes">¿Qué comes?</EsWord></p>
+  </div>
+</Layout>

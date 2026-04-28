@@ -1,0 +1,47 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import SectionHeader from '@components/SectionHeader.astro';
+import EsWord from '@components/EsWord.tsx';
+import PlayDialogueButton from '@components/PlayDialogueButton.tsx';
+import { dialogues } from '@data/dialogues';
+---
+
+<Layout title="场景对话 · ¡Vamos!">
+  <SectionHeader
+    title="场景"
+    emphasis="对话"
+    subtitle="04 · DIÁLOGOS"
+    stamp="点击任意句即可播放"
+  />
+
+  <p class="text-ink-soft mb-8">
+    真实场景里,你大概率不需要复杂语法 —— 几十个固定句型 + 替换关键词就够。
+  </p>
+
+  {
+    dialogues.map((scene) => (
+      <div class="postcard my-5">
+        <div class="font-display font-semibold text-xl">{scene.title}</div>
+        <div class="font-mono text-[11px] uppercase tracking-wider text-ink-soft mb-4 pb-3 border-b border-dashed border-ink-soft">
+          {scene.meta}
+        </div>
+        <div class="bg-paper-deep rounded p-5 my-4 border-l-4 border-terracotta">
+          {scene.lines.map((line) => (
+            <div class="my-3 grid grid-cols-[40px_1fr] sm:grid-cols-[60px_1fr] gap-3.5 items-start">
+              <div class={`font-display italic font-semibold text-sm pt-0.5 ${
+                line.speaker === 'B' ? 'text-azulejo' : 'text-terracotta-deep'
+              }`}>
+                {line.speaker}
+              </div>
+              <div class="leading-relaxed">
+                <EsWord client:load>{line.es}</EsWord>
+                <div class="text-xs text-ink-soft mt-1 italic">{line.zh}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <PlayDialogueButton client:load lines={scene.lines} />
+      </div>
+    ))
+  }
+</Layout>
