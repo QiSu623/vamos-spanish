@@ -2,7 +2,7 @@
 
 > 一个开源的西班牙语学习 Web App。点击即读发音、双口音切换、SRS 闪卡练习。
 
-[在线访问](https://vamos-spanish.pages.dev) · [报告问题](https://github.com/YOUR-USERNAME/vamos-spanish/issues)
+[在线访问](https://vamos-spanish.pages.dev) · [报告问题](https://github.com/QiSu623/vamos-spanish/issues)
 
 ![A1 · iniciación](https://img.shields.io/badge/level-A1-c1502e?style=flat-square)
 ![Astro](https://img.shields.io/badge/built%20with-Astro-FF5D01?style=flat-square)
@@ -29,7 +29,7 @@
 
 ```bash
 # 1. 克隆
-git clone https://github.com/YOUR-USERNAME/vamos-spanish.git
+git clone https://github.com/QiSu623/vamos-spanish.git
 cd vamos-spanish
 
 # 2. 安装依赖(需 Node.js >= 18.17)
