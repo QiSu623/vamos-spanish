@@ -7,12 +7,15 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "npm run build && wrangler dev",
     "astro": "astro",
     "lint": "echo 'Add ESLint when you need it'",
-    "format": "prettier --write \"src/**/*.{ts,tsx,astro,md,json}\""
+    "format": "prettier --write \"src/**/*.{ts,tsx,astro,md,json}\"",
+    "deploy": "npm run build && wrangler deploy",
+    "cf-typegen": "wrangler types"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "11",
     "@astrojs/react": "^3.6.2",
     "@astrojs/tailwind": "^5.1.2",
     "@types/react": "^18.3.11",
@@ -24,7 +27,8 @@
   },
   "devDependencies": {
     "prettier": "^3.3.3",
-    "prettier-plugin-astro": "^0.14.1"
+    "prettier-plugin-astro": "^0.14.1",
+    "wrangler": "^4.85.0"
   },
   "engines": {
     "node": ">=18.17.0"
